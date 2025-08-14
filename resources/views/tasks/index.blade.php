@@ -32,11 +32,14 @@
                     @foreach ($tasks as $task)
                         <tr class="border-b border-gray-300 last:border-b-0">
                             <td class="px-5 py-3">{{ $task->id }}</td>
-                            <td class="px-5 py-3">{{ $task->name }}</td>
+                            <td class="px-5 py-3 {{ $task->complete ? 'line-through text-gray-500' : '' }}">{{ $task->name }}</td>
                             <td class="px-5 py-3 flex gap-2">
-                                <button class="bg-[#5cb85c] text-white px-3 py-1 rounded hover:bg-green-600 cursor-pointer">
-                                    &#x2713;
-                                </button>
+                                <form action="{{ route('task.update', $task) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="bg-[#5cb85c] text-white px-3 py-1 rounded hover:bg-green-600 cursor-pointer">
+                                        &#x2713;
+                                    </button>
+                                </form>
                                 <button class="bg-[#d9534f] text-white px-3 py-1 rounded hover:bg-red-600 cursor-pointer">
                                     &#x2717;
                                 </button>

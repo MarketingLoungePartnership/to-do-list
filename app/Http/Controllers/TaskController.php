@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TaskController extends Controller
 {
@@ -32,5 +33,20 @@ class TaskController extends Controller
         ]);
 
         return redirect()->route('tasks.index')->with('success', 'Task successfully Created.');
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, Task $task)
+    {
+        $task->update([
+            'complete' => true
+        ]);
+
+        return redirect()->route('tasks.index')->with('success', "Task #{$task->id} marked as complete.");
     }
 }

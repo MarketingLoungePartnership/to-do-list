@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * @property int $id
  * @property string $name
+ * @property bool $complete
  */
 class Task extends Model
 {
@@ -17,5 +18,10 @@ class Task extends Model
 
     protected $fillable = [
         'name',
+        'complete',
+    ];
+
+    protected $casts = [
+        'complete' => 'bool',
     ];
 }
