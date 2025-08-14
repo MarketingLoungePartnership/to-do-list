@@ -15,4 +15,6 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [TaskController::class, 'index'])
-    ->name('tasks');
+    ->name('tasks.index');
+Route::post('/create', [TaskController::class, 'store'])
+    ->name('task.store');
