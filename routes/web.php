@@ -20,3 +20,5 @@ Route::post('/create', [TaskController::class, 'store'])
     ->name('task.store');
 Route::post('/edit/{task}', [TaskController::class, 'update'])
     ->name('task.update');
+Route::delete('/destroy/{task}', [TaskController::class, 'destroy'])
+    ->name('task.destroy');

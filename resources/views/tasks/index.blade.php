@@ -40,9 +40,13 @@
                                         &#x2713;
                                     </button>
                                 </form>
-                                <button class="bg-[#d9534f] text-white px-3 py-1 rounded hover:bg-red-600 cursor-pointer">
-                                    &#x2717;
-                                </button>
+                                <form action="{{ route('task.destroy', $task) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="bg-[#d9534f] text-white px-3 py-1 rounded hover:bg-red-600 cursor-pointer">
+                                        &#x2717;
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     @endforeach
