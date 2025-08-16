@@ -62,14 +62,14 @@
                                         <form action="{{ route('tasks.destroy', ['task' => $task]) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger">x</button>
+                                            <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-x-lg"></i></button>
                                         </form>
 
                                         <form action="{{ route('tasks.complete', ['task' => $task]) }}" method="POST">
                                             @csrf
                                             @method('PATCH')
                                             <input type="hidden" name="complete" value="1" />
-                                            <button type="submit" class="btn btn-sm btn-success">y</button>
+                                            <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i></button>
                                         </form>
                                     @endif
                                 </td>
