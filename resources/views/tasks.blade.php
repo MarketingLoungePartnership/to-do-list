@@ -9,6 +9,8 @@
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300&display=swap" rel="stylesheet">
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-body-tertiary">
     <div class="container text-center">
@@ -27,7 +29,7 @@
                         <input type="text" class="form-control" id="description" name="description" placeholder="Insert task name">
                     </div>
                     <div class="d-grid gap-2">
-                        <button class="btn btn-primary" type="submit">Add</button>
+                        <button class="btn btn-primary todo" type="submit">Add</button>
                     </div>
                 </form>
 

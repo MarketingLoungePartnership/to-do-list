@@ -1,0 +1,9 @@
+.btn-primary.todo {
+    background-color:steelblue;
+    border-color: steelblue;
+}
+
+.btn-primary.todo:hover {
+    background-color:rgb(83, 146, 197);
+    border-color: rgb(83, 146, 197);
+}
