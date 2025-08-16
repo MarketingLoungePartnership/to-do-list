@@ -28,7 +28,13 @@ class TasksController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate(['description' => 'required']);
+
+        $task = new Task;
+        $task->description = $validated['description'];
+        $task->save();
+
+        return redirect('/tasks');
     }
 
     /**

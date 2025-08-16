@@ -21,14 +21,25 @@
         </nav>
         <div class="row gx-5 mb-5">
             <div class="col col-4 pr-8">
-                <form class="text-start">
+                <form class="text-start mb-3" method="POST" action="/tasks">
+                    @csrf
                     <div class="mb-3">
-                        <input type="text" class="form-control" id="description" placeholder="Insert task name">
+                        <input type="text" class="form-control" id="description" name="description" placeholder="Insert task name">
                     </div>
                     <div class="d-grid gap-2">
                         <button class="btn btn-primary" type="submit">Add</button>
                     </div>
                 </form>
+
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul style="list-style-type:none;" class="m-0 p0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             </div>
             <div class="col col-8 p-4 bg-white border rounded">
                 <table class="table text-start">
