@@ -7,3 +7,8 @@
     background-color:rgb(83, 146, 197);
     border-color: rgb(83, 146, 197);
 }
+
+#description::placeholder {
+    color:#bfbfbf;
+    opacity: 1;
+}
