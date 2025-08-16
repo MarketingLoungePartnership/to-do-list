@@ -56,11 +56,20 @@
                                 <td>{{ $task->id }}</td>
                                 <td>{{ $task->description }}</td>
                                 <td>
-                                    <form action="{{ url("/tasks/{$task->id}") }}" method="POST">
+                                    <form action="{{ route('tasks.destroy', ['task' => $task]) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-danger">x</button>
                                     </form>
+
+                                    @if(! $task->complete)
+                                        <form action="{{ route('tasks.complete', ['task' => $task]) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="hidden" name="complete" value="1" />
+                                            <button type="submit" class="btn btn-sm btn-success">y</button>
+                                        </form>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach
