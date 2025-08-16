@@ -77,9 +77,9 @@
                 </table>
             </div>
         </div>
-        <footer>
-            Copyright &copy; {{ now()->format('Y') }} All Rights Reserved.
-        </footer>
     </div>
+    <footer class="text-center">
+        Copyright &copy; {{ now()->format('Y') }} All Rights Reserved.
+    </footer>
 </body>
 </html>
