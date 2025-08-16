@@ -54,15 +54,15 @@
                         @foreach($tasks as $task)
                             <tr>
                                 <td>{{ $task->id }}</td>
-                                <td>{{ $task->description }}</td>
+                                <td @if($task->completed) class="text-decoration-line-through" @endif>{{ $task->description }}</td>
                                 <td>
-                                    <form action="{{ route('tasks.destroy', ['task' => $task]) }}" method="POST">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger">x</button>
-                                    </form>
-
                                     @if(! $task->completed)
+                                        <form action="{{ route('tasks.destroy', ['task' => $task]) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-danger">x</button>
+                                        </form>
+
                                         <form action="{{ route('tasks.complete', ['task' => $task]) }}" method="POST">
                                             @csrf
                                             @method('PATCH')
