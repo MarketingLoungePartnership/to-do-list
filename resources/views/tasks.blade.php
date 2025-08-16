@@ -54,7 +54,7 @@
                     </thead>
                     <tbody>
                         @foreach($tasks as $task)
-                            <tr>
+                            <tr @if ($loop->last) style="border-color:white" @endif>
                                 <td>{{ $task->id }}</td>
                                 <td @if($task->completed) class="text-decoration-line-through" @endif>{{ $task->description }}</td>
                                 <td class="text-end">
