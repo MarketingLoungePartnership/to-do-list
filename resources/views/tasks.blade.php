@@ -10,7 +10,50 @@
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300&display=swap" rel="stylesheet">
 </head>
-<body>
-
+<body class="bg-body-tertiary">
+    <div class="container text-center">
+        <nav class="navbar bg-body-tertiary">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <img src="{{ asset('logo.png')}}" alt="MLP Logo">
+                </a>
+            </div>
+        </nav>
+        <div class="row gx-5 mb-5">
+            <div class="col col-4 pr-8">
+                <form class="text-start">
+                    <div class="mb-3">
+                        <input type="text" class="form-control" id="description" placeholder="Input task name">
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" type="submit">Add</button>
+                    </div>
+                </form>
+            </div>
+            <div class="col col-8 p-4 bg-white border rounded">
+                <table class="table text-start">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Task</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($tasks as $task)
+                            <tr>
+                                <td>{{ $task->id }}</td>
+                                <td>{{ $task->description }}</td>
+                                <td></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <footer>
+            Copyright &copy; {{ now()->format('Y') }} All Rights Reserved.
+        </footer>
+    </div>
 </body>
 </html>
