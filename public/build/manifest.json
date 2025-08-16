@@ -1,4 +1,8 @@
 {
+  "resources/images/logo.png": {
+    "file": "assets/logo.e5b86e92.png",
+    "src": "resources/images/logo.png"
+  },
   "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2": {
     "file": "assets/bootstrap-icons.6c757103.woff2",
     "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2"

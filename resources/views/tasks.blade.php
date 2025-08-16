@@ -1,3 +1,4 @@
+@use('Illuminate\Support\Facades\Vite')
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,7 +18,7 @@
         <nav class="navbar bg-body-tertiary">
             <div class="container">
                 <a class="navbar-brand" href="#">
-                    <img src="{{ asset('logo.png')}}" alt="MLP Logo">
+                    <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="MLP Logo">
                 </a>
             </div>
         </nav>
