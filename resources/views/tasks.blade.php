@@ -62,7 +62,7 @@
                                         <button type="submit" class="btn btn-sm btn-danger">x</button>
                                     </form>
 
-                                    @if(! $task->complete)
+                                    @if(! $task->completed)
                                         <form action="{{ route('tasks.complete', ['task' => $task]) }}" method="POST">
                                             @csrf
                                             @method('PATCH')

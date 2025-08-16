@@ -74,7 +74,7 @@ class TasksController extends Controller
     public function complete(string $id)
     {
         $task = Task::find($id);
-        $task->complete = 1;
+        $task->completed = 1;
         $task->save();
 
         return redirect('tasks');
