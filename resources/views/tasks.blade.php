@@ -23,7 +23,7 @@
             <div class="col col-4 pr-8">
                 <form class="text-start">
                     <div class="mb-3">
-                        <input type="text" class="form-control" id="description" placeholder="Input task name">
+                        <input type="text" class="form-control" id="description" placeholder="Insert task name">
                     </div>
                     <div class="d-grid gap-2">
                         <button class="btn btn-primary" type="submit">Add</button>
