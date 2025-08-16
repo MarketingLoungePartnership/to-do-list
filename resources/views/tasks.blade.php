@@ -59,17 +59,17 @@
                                 <td @if($task->completed) class="text-decoration-line-through" @endif>{{ $task->description }}</td>
                                 <td class="text-end">
                                     @if(! $task->completed)
-                                        <form class="d-inline" action="{{ route('tasks.destroy', ['task' => $task]) }}" method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-x-lg"></i></button>
-                                        </form>
-
                                         <form class="d-inline" action="{{ route('tasks.complete', ['task' => $task]) }}" method="POST">
                                             @csrf
                                             @method('PATCH')
                                             <input type="hidden" name="complete" value="1" />
                                             <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i></button>
+                                        </form>
+
+                                        <form class="d-inline" action="{{ route('tasks.destroy', ['task' => $task]) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-x-lg"></i></button>
                                         </form>
                                     @endif
                                 </td>
