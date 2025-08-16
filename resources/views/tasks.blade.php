@@ -55,7 +55,13 @@
                             <tr>
                                 <td>{{ $task->id }}</td>
                                 <td>{{ $task->description }}</td>
-                                <td></td>
+                                <td>
+                                    <form action="{{ url("/tasks/{$task->id}") }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger">x</button>
+                                    </form>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
